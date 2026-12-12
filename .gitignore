@@ -1,0 +1,20 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Dataset files and generated artifacts are not stored in Git.
+data/raw/
+data/processed/
+outputs/
+*.pt
+*.pth
+*.ckpt
+
+.env
+.vscode/

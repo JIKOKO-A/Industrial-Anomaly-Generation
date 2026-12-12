@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">IndustryGuard Gen: chaîne expérimentale</title>
+  <desc id="desc">Flux des données saines vers les paires synthétiques, le DDPM conditionnel et les détecteurs, avec validation synthétique et test officiel isolés.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#59718a"/>
+    </marker>
+    <marker id="arrowMuted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9aaabd"/>
+    </marker>
+    <style>
+      .title{font:700 29px Arial,sans-serif;fill:#172f4a}
+      .subtitle{font:16px Arial,sans-serif;fill:#60748a}
+      .cardtitle{font:700 19px Arial,sans-serif;fill:#183654}
+      .body{font:15px Arial,sans-serif;fill:#344a60}
+      .small{font:13px Arial,sans-serif;fill:#60748a}
+      .tag{font:700 12px Arial,sans-serif;letter-spacing:1px;fill:#47647c}
+      .flow{stroke:#59718a;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .secondary{stroke:#9aaabd;stroke-width:2.5;stroke-dasharray:8 7;fill:none;marker-end:url(#arrowMuted)}
+    </style>
+  </defs>
+  <rect width="1400" height="760" rx="26" fill="#f7f9fc"/>
+  <text x="54" y="58" class="title">IndustryGuard Gen · chaîne expérimentale</text>
+  <text x="54" y="87" class="subtitle">Apprentissage sur images saines, génération localisée et évaluation à protocoles séparés</text>
+
+  <g>
+    <rect x="54" y="126" width="282" height="184" rx="18" fill="#eaf3f8" stroke="#82b2c5" stroke-width="2"/>
+    <circle cx="82" cy="155" r="15" fill="#2f7894"/><text x="82" y="160" text-anchor="middle" font="700 13px Arial" fill="#fff">1</text>
+    <text x="108" y="161" class="tag">DONNÉES</text>
+    <text x="78" y="199" class="cardtitle">MVTec AD</text>
+    <text x="78" y="229" class="body">15 catégories disponibles</text>
+    <text x="78" y="253" class="body">train/good → train / validation</text>
+    <text x="78" y="283" class="small">Étude pilote détaillée : bottle · wood</text>
+  </g>
+  <g>
+    <rect x="386" y="126" width="282" height="184" rx="18" fill="#edf5ea" stroke="#94b57d" stroke-width="2"/>
+    <circle cx="414" cy="155" r="15" fill="#648a4e"/><text x="414" y="160" text-anchor="middle" font="700 13px Arial" fill="#fff">2</text>
+    <text x="440" y="161" class="tag">CONSTRUCTION DES CIBLES</text>
+    <text x="410" y="199" class="cardtitle">Paires contrôlées</text>
+    <text x="410" y="229" class="body">condition saine c + masque m</text>
+    <text x="410" y="253" class="body">donneur sain → cible synthétique x₀</text>
+    <text x="410" y="283" class="small">Pixels hors masque recopiés exactement</text>
+  </g>
+  <g>
+    <rect x="718" y="126" width="282" height="184" rx="18" fill="#eff0fb" stroke="#9b9acb" stroke-width="2"/>
+    <circle cx="746" cy="155" r="15" fill="#6866a6"/><text x="746" y="160" text-anchor="middle" font="700 13px Arial" fill="#fff">3</text>
+    <text x="772" y="161" class="tag">APPRENTISSAGE</text>
+    <text x="742" y="199" class="cardtitle">DDPM conditionnel</text>
+    <text x="742" y="229" class="body">U-Net · entrée à 7 canaux</text>
+    <text x="742" y="253" class="body">bruit, condition, masque et temps</text>
+    <text x="742" y="283" class="small">1 000 pas · perte pondérée · EMA</text>
+  </g>
+  <g>
+    <rect x="1050" y="126" width="296" height="184" rx="18" fill="#fff4e5" stroke="#d7ad69" stroke-width="2"/>
+    <circle cx="1078" cy="155" r="15" fill="#ad7730"/><text x="1078" y="160" text-anchor="middle" font="700 13px Arial" fill="#fff">4</text>
+    <text x="1104" y="161" class="tag">INFÉRENCE</text>
+    <text x="1074" y="199" class="cardtitle">Défaut localisé</text>
+    <text x="1074" y="229" class="body">échantillonnage DDIM</text>
+    <text x="1074" y="253" class="body">composition avec l’image saine</text>
+    <text x="1074" y="283" class="small">changement limité au masque</text>
+  </g>
+  <path d="M339 218H376" class="flow"/>
+  <path d="M671 218H708" class="flow"/>
+  <path d="M1003 218H1040" class="flow"/>
+
+  <path d="M1200 317V366H500V408" class="secondary"/>
+  <rect x="318" y="410" width="364" height="108" rx="16" fill="#f1f5f8" stroke="#aab8c5" stroke-width="2"/>
+  <text x="344" y="443" class="tag">CONTRÔLE DU GÉNÉRATEUR</text>
+  <text x="344" y="474" class="cardtitle">Validation synthétique</text>
+  <text x="344" y="500" class="small">Paires tenues à l’écart · 64 entraînement / 16 validation</text>
+
+  <rect x="734" y="390" width="612" height="260" rx="20" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+  <text x="762" y="427" class="tag">COMPARAISON DE DÉTECTEURS</text>
+  <rect x="762" y="453" width="245" height="91" rx="14" fill="#eaf3f8" stroke="#82b2c5" stroke-width="2"/>
+  <text x="784" y="485" class="cardtitle">PaDiM sain-seul</text>
+  <text x="784" y="514" class="small">Référence non supervisée · train/good</text>
+  <rect x="1032" y="453" width="286" height="91" rx="14" fill="#fff4e5" stroke="#d7ad69" stroke-width="2"/>
+  <text x="1054" y="485" class="cardtitle">U-Net supervisé</text>
+  <text x="1054" y="514" class="small">Cibles procédurales ou DDPM · 8 époques</text>
+  <path d="M1009 499H1023" class="flow"/>
+
+  <rect x="762" y="572" width="556" height="58" rx="12" fill="#fceeed" stroke="#cf827b" stroke-width="2"/>
+  <text x="784" y="596" font="700 16px Arial" fill="#17334f">Test officiel MVTec AD</text>
+  <text x="784" y="617" class="small">Anomalies et masques réservés à l’évaluation</text>
+  <path d="M884 548V560H922V565" class="flow"/>
+  <path d="M1175 548V560H1158V565" class="flow"/>
+
+  <rect x="54" y="565" width="616" height="85" rx="16" fill="#f3f5f8" stroke="#c6d0da" stroke-width="1.5"/>
+  <text x="78" y="596" class="tag">SÉPARATION DES PROTOCOLES</text>
+  <text x="78" y="625" class="body">Validation synthétique ≠ test officiel : les deux mesurent des capacités distinctes.</text>
+</svg>
